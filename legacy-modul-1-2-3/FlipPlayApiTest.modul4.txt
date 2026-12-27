@@ -1,0 +1,55 @@
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+use App\Models\Media;
+use App\Models\User;
+
+class FlipPlayApiTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_full_media_crud_and_search(): void
+    {
+        $payload = ['title' => 'Uji FlipPlay', 'type' => 'Anime', 'genre' => 'Fantasy',
+            'synopsis' => 'Sinopsis pengujian', 'rating' => 8.5, 'extra_value' => 12];
+        $this->postJson('/api/media', $payload)->assertCreated()->assertJsonPath('data.title', 'Uji FlipPlay');
+        $id = Media::where('title', 'Uji FlipPlay')->firstOrFail()->id;
+        $this->getJson('/api/media?search=FlipPlay')->assertOk()->assertJsonCount(1, 'data');
+        $this->getJson('/api/media/'.$id)->assertOk()->assertJsonPath('data.type', 'Anime');
+        $this->patchJson('/api/media/'.$id, ['rating' => 9.1])->assertOk()->assertJsonPath('data.rating', 9.1);
+        $this->deleteJson('/api/media/'.$id)->assertOk();
+        $this->getJson('/api/media/'.$id)->assertNotFound();
+    }
+
+    public function test_validation_422_on_empty_and_duplicate_title(): void
+    {
+        $this->postJson('/api/media', ['title' => ''])->assertUnprocessable();
+        $payload = ['title'=>'Judul Unik', 'type'=>'Manga', 'genre'=>'Sport',
+            'synopsis'=>'Sinopsis', 'rating'=>8, 'extra_value'=>50];
+        $this->postJson('/api/media', $payload)->assertCreated();
+        $this->postJson('/api/media', $payload)->assertUnprocessable();
+        $media = Media::where('title', 'Judul Unik')->firstOrFail();
+        $this->patch('/api/media/'.$media->id, ['title' => ''])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('title');
+        $this->patchJson('/api/media/'.$media->id, ['title' => $media->title])->assertOk();
+    }
+
+    public function test_collection_attach_show_detach_and_duplicate_conflict(): void
+    {
+        $user = User::factory()->create();
+        $media = Media::create(['title'=>'Judul Tes Koleksi', 'type'=>'Movie', 'genre'=>'Drama',
+            'synopsis'=>'Cerita', 'rating'=>7.5, 'extra_value'=>120]);
+        $url = '/api/users/'.$user->id.'/collection';
+        $this->postJson($url, ['media_id'=>$media->id])->assertOk();
+        $this->postJson($url, ['media_id'=>$media->id])->assertStatus(409);
+        $this->getJson('/api/users/'.$user->id)->assertOk()->assertJsonPath('data.media.0.id', $media->id);
+        $this->getJson('/api/media/'.$media->id)->assertOk()->assertJsonPath('data.users.0.id', $user->id);
+        $this->deleteJson($url.'/'.$media->id)->assertOk();
+        $this->getJson('/api/users/'.$user->id)->assertOk()->assertJsonCount(0, 'data.media');
+        $this->deleteJson($url.'/'.$media->id)->assertStatus(409);
+    }
+}

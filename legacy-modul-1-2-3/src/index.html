@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FlipPlay - platform hiburan digital untuk anime, drama, manga, dan light novel." />
+  <title>FlipPlay - The Vibe Grid</title>
+
+  <!-- Tailwind CSS v4 via Browser/CDN (metode CDN dibahas pada Modul 1) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-brand-400: #c084fc;
+      --color-brand-500: #a855f7;
+      --color-brand-600: #9333ea;
+      --color-accent-400: #22d3ee;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-brand-500 selection:text-white">
+  <!-- =========================================================
+       DEMO MODUL 1: HTML SEMANTIK + TAILWIND + RESPONSIVE
+       ========================================================= -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/90 backdrop-blur">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Navigasi utama">
+      <a href="#home" class="text-2xl font-black tracking-tight">
+        Flip<span class="text-brand-400">Play</span>
+      </a>
+
+      <ul class="hidden items-center gap-7 text-sm font-semibold text-slate-300 md:flex">
+        <li><a class="transition hover:text-white" href="#home">Home</a></li>
+        <li><a class="transition hover:text-white" href="#features">Features</a></li>
+        <li><a class="transition hover:text-white" href="#content">Content</a></li>
+        <li><a class="transition hover:text-white" href="#vibe-grid">The Vibe Grid</a></li>
+        <li><a class="transition hover:text-white" href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="#vibe-grid" class="hidden rounded-full bg-brand-600 px-5 py-2.5 text-sm font-bold transition hover:bg-brand-500 md:inline-flex">
+        Explore Vibes
+      </a>
+
+      <button id="menu-button" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-slate-900 text-xl md:hidden" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu">
+        ☰
+      </button>
+    </nav>
+
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-slate-950 px-5 py-4 md:hidden">
+      <ul class="space-y-3 font-semibold text-slate-300">
+        <li><a class="mobile-link block" href="#home">Home</a></li>
+        <li><a class="mobile-link block" href="#features">Features</a></li>
+        <li><a class="mobile-link block" href="#content">Content</a></li>
+        <li><a class="mobile-link block" href="#vibe-grid">The Vibe Grid</a></li>
+        <li><a class="mobile-link block" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION - MODUL 1 -->
+    <section id="home" class="relative overflow-hidden">
+      <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,rgba(168,85,247,0.22),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(34,211,238,0.12),transparent_35%)]"></div>
+      <div class="mx-auto grid min-h-[78vh] max-w-7xl grid-cols-1 items-center gap-12 px-5 py-20 md:grid-cols-2 lg:px-8">
+        <div>
+          <p class="mb-4 inline-flex rounded-full border border-brand-400/30 bg-brand-500/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-400">
+            Streaming + Digital Reading
+          </p>
+          <h1 class="text-4xl font-black leading-tight sm:text-5xl lg:text-7xl">
+            Watch. Read.<br />
+            <span class="bg-gradient-to-r from-brand-400 to-accent-400 bg-clip-text text-transparent">Feel the Vibe.</span>
+          </h1>
+          <p class="mt-6 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">
+            Nikmati anime, drama, manga, dan light novel dalam satu pengalaman digital yang modern, cepat, dan mudah dijelajahi.
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#content" class="rounded-xl bg-brand-600 px-6 py-3 text-center font-bold transition hover:bg-brand-500">Jelajahi Konten</a>
+            <a href="#vibe-grid" class="rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-center font-bold transition hover:bg-white/10">Buka The Vibe Grid</a>
+          </div>
+        </div>
+
+        <figure class="relative mx-auto w-full max-w-xl">
+          <div class="absolute -inset-6 -z-10 rounded-[2rem] bg-brand-500/20 blur-3xl"></div>
+          <img src="./assets/hero.svg" alt="Ilustrasi platform hiburan digital FlipPlay" class="w-full rounded-[2rem] border border-white/10 shadow-2xl" />
+          <figcaption class="mt-3 text-center text-xs text-slate-500">Anime, drama, manga, dan light novel dalam satu platform.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CONTENT / FEATURES SECTION - MODUL 1 -->
+    <section id="features" class="border-y border-white/10 bg-slate-900/60 px-5 py-20 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="max-w-2xl">
+          <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand-400">Features</p>
+          <h2 class="mt-2 text-3xl font-black sm:text-4xl">Satu platform, banyak pengalaman.</h2>
+          <p class="mt-4 leading-7 text-slate-400">FlipPlay dirancang agar pengguna dapat menemukan, membaca, dan menikmati media digital dengan pengalaman yang terpadu.</p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <article class="rounded-2xl border border-white/10 bg-slate-950 p-6">
+            <div class="text-3xl">⚡</div>
+            <h3 class="mt-4 text-xl font-bold">Akses Cepat</h3>
+            <p class="mt-3 leading-7 text-slate-400">Navigasi sederhana membantu pengguna menemukan konten dengan lebih cepat.</p>
+          </article>
+          <article class="rounded-2xl border border-white/10 bg-slate-950 p-6">
+            <div class="text-3xl">📱</div>
+            <h3 class="mt-4 text-xl font-bold">Responsif</h3>
+            <p class="mt-3 leading-7 text-slate-400">Tampilan menyesuaikan perangkat desktop, tablet, maupun smartphone.</p>
+          </article>
+          <article class="rounded-2xl border border-white/10 bg-slate-950 p-6">
+            <div class="text-3xl">✨</div>
+            <h3 class="mt-4 text-xl font-bold">Konten Terpadu</h3>
+            <p class="mt-3 leading-7 text-slate-400">Streaming video dan digital reading hadir dalam satu pengalaman FlipPlay.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENT CARD SECTION - MODUL 1 -->
+    <section id="content" class="px-5 py-20 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand-400">Our Content</p>
+            <h2 class="mt-2 text-3xl font-black sm:text-4xl">Semua hiburan favoritmu.</h2>
+          </div>
+          <p class="max-w-md text-sm leading-6 text-slate-400">Setiap card memiliki judul, deskripsi, dan gambar berbeda agar informasi konten mudah dikenali.</p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="overflow-hidden rounded-2xl border border-white/10 bg-slate-900">
+            <img src="./assets/anime.svg" alt="Ilustrasi kategori anime" class="aspect-[4/3] w-full object-cover" />
+            <div class="p-5">
+              <h3 class="text-xl font-bold">Anime</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-400">Temukan serial animasi dengan aksi, petualangan, fantasi, dan berbagai cerita menarik.</p>
+            </div>
+          </article>
+          <article class="overflow-hidden rounded-2xl border border-white/10 bg-slate-900">
+            <img src="./assets/drama.svg" alt="Ilustrasi kategori drama" class="aspect-[4/3] w-full object-cover" />
+            <div class="p-5">
+              <h3 class="text-xl font-bold">Drama</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-400">Nikmati cerita emosional, misteri, romansa, dan kisah karakter yang berkesan.</p>
+            </div>
+          </article>
+          <article class="overflow-hidden rounded-2xl border border-white/10 bg-slate-900">
+            <img src="./assets/manga.svg" alt="Ilustrasi kategori manga" class="aspect-[4/3] w-full object-cover" />
+            <div class="p-5">
+              <h3 class="text-xl font-bold">Manga</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-400">Baca komik digital dengan koleksi genre yang beragam dalam tampilan yang nyaman.</p>
+            </div>
+          </article>
+          <article class="overflow-hidden rounded-2xl border border-white/10 bg-slate-900">
+            <img src="./assets/novel.svg" alt="Ilustrasi kategori light novel" class="aspect-[4/3] w-full object-cover" />
+            <div class="p-5">
+              <h3 class="text-xl font-bold">Light Novel</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-400">Jelajahi novel ringan digital dengan cerita panjang yang cocok untuk pembaca setia.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DEMO MODUL 2: THE VIBE GRID + JAVASCRIPT + FETCH API
+         ========================================================= -->
+    <section id="vibe-grid" class="border-y border-white/10 bg-slate-900/60 px-5 py-20 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="max-w-3xl">
+          <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand-400">FlipPlay Discovery</p>
+          <h2 class="mt-2 text-3xl font-black sm:text-4xl">The Vibe Grid</h2>
+          <p class="mt-4 leading-7 text-slate-400">Daftar media dari public API ditampilkan dalam grid card dan dapat dicari atau difilter berdasarkan Aura.</p>
+        </div>
+
+        <div class="mt-10 rounded-3xl border border-white/10 bg-slate-950 p-5 sm:p-7">
+          <label for="search-input" class="font-bold">Unified Search</label>
+          <div class="mt-3 flex items-center rounded-2xl border border-white/10 bg-slate-900 px-4">
+            <span class="text-slate-500">⌕</span>
+            <input id="search-input" type="search" placeholder="Cari judul media secara real-time..." class="w-full bg-transparent px-3 py-4 text-white outline-none placeholder:text-slate-500" autocomplete="off" />
+          </div>
+
+          <div class="mt-7">
+            <p class="font-bold">Aura-Based Discovery</p>
+            <div class="mt-3 flex flex-wrap gap-3" id="aura-buttons">
+              <button type="button" data-aura="all" class="aura-button rounded-full bg-brand-600 px-5 py-2.5 text-sm font-bold text-white">All Vibes</button>
+              <button type="button" data-aura="high-energy" class="aura-button rounded-full border border-white/10 bg-slate-900 px-5 py-2.5 text-sm font-bold text-slate-300">⚡ High Energy</button>
+              <button type="button" data-aura="melancholy" class="aura-button rounded-full border border-white/10 bg-slate-900 px-5 py-2.5 text-sm font-bold text-slate-300">☾ Melancholy</button>
+              <button type="button" data-aura="binge-mode" class="aura-button rounded-full border border-white/10 bg-slate-900 px-5 py-2.5 text-sm font-bold text-slate-300">▶ Binge Mode</button>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
+            <button id="reload-data-button" type="button" class="rounded-xl border border-brand-400/30 bg-brand-500/10 px-4 py-2.5 text-sm font-bold text-brand-400 hover:bg-brand-500/20">↻ Muat Ulang Data</button>
+            <p class="text-xs text-slate-500">Gunakan tombol ini untuk menjalankan Fetch API lagi tanpa me-refresh seluruh website.</p>
+          </div>
+        </div>
+
+        <!-- Loading state - Modul 2 -->
+        <div id="loading-state" class="mt-8 rounded-2xl border border-brand-400/20 bg-brand-500/10 p-8 text-center">
+          <div class="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-brand-400/30 border-t-brand-400"></div>
+          <p class="mt-4 font-bold">Loading media...</p>
+          <p class="mt-1 text-sm text-slate-400">Sedang mengambil data dari public API.</p>
+        </div>
+
+        <!-- Error state - Modul 2 -->
+        <div id="error-state" class="mt-8 hidden rounded-2xl border border-red-400/30 bg-red-500/10 p-8 text-center">
+          <h3 class="text-xl font-black text-red-300">Data gagal diambil</h3>
+          <p id="error-message" class="mt-2 text-sm text-red-200/80">Terjadi kesalahan saat mengambil data.</p>
+          <button id="retry-button" type="button" class="mt-5 rounded-xl bg-red-400 px-5 py-3 font-bold text-slate-950 hover:bg-red-300">Coba Lagi</button>
+        </div>
+
+        <div class="mt-7 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+          <p id="result-info" class="text-sm text-slate-400">Menunggu data...</p>
+          <p class="text-xs text-slate-500">Search bekerja real-time saat user mengetik.</p>
+        </div>
+
+        <!-- Render data API menjadi card -->
+        <div id="media-grid" class="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+
+        <div id="empty-state" class="mt-8 hidden rounded-2xl border border-white/10 bg-slate-950 p-8 text-center">
+          <p class="text-3xl">🔎</p>
+          <h3 class="mt-3 font-black">Media tidak ditemukan</h3>
+          <p class="mt-2 text-sm text-slate-400">Coba kata kunci lain atau pilih Aura yang berbeda.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="px-5 py-20 lg:px-8">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 md:grid-cols-2 md:items-start">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand-400">Contact</p>
+          <h2 class="mt-2 text-3xl font-black sm:text-4xl">Hubungi FlipPlay</h2>
+          <p class="mt-4 max-w-lg leading-7 text-slate-400">Kirim pesan melalui form ini jika kamu ingin memberikan masukan mengenai pengalaman FlipPlay.</p>
+        </div>
+
+        <form id="contact-form" class="rounded-3xl border border-white/10 bg-slate-900 p-6" novalidate>
+          <div>
+            <label for="name" class="text-sm font-bold">Nama</label>
+            <input id="name" name="name" type="text" class="mt-2 w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 outline-none focus:border-brand-400" placeholder="Masukkan nama" />
+          </div>
+          <div class="mt-4">
+            <label for="email" class="text-sm font-bold">Email</label>
+            <input id="email" name="email" type="email" class="mt-2 w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 outline-none focus:border-brand-400" placeholder="nama@email.com" />
+          </div>
+          <div class="mt-4">
+            <label for="message" class="text-sm font-bold">Pesan</label>
+            <textarea id="message" name="message" rows="5" class="mt-2 w-full rounded-xl border border-white/10 bg-slate-950 px-4 py-3 outline-none focus:border-brand-400" placeholder="Tulis pesan..."></textarea>
+          </div>
+          <button type="submit" class="mt-5 w-full rounded-xl bg-brand-600 px-5 py-3 font-bold transition hover:bg-brand-500">Kirim Pesan</button>
+          <p id="form-message" class="mt-3 text-sm" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-slate-950 px-5 py-8 lg:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col gap-3 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+      <p>© 2026 FlipPlay. Demo Pemrograman Web.</p>
+      <p>HTML Semantik • Tailwind CSS • JavaScript • Fetch API</p>
+    </div>
+  </footer>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
