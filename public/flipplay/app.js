@@ -101,6 +101,7 @@ function renderNav() {
     const account = $('account');
     account.replaceChildren();
     $('studio-link').hidden = user?.role !== 'creator';
+    $('ratings-link').hidden = !user;
     if (!user) {
         account.append(link('Masuk','/login','btn small'),link('Daftar','/register','btn primary small'));
         return;
@@ -234,6 +235,8 @@ function card(media) {
     meta.append(element('span',media.type),element('span','★ ' + Number(media.rating).toFixed(1),'rating'));
     body.append(meta,element('h3',media.title),element('p',media.synopsis,'synopsis'),
         element('p',media.genre+' · '+media.extra_value+' '+(types[media.type]||''),'detail-meta'));
+    if (user) body.append(ratingForm(media));
+    else body.append(link('Masuk untuk memberi rating','/login','btn small full'));
     panel.append(cover,body);
     return panel;
 }
@@ -405,6 +408,113 @@ function initStudio() {
     });
     loadStudio();
 }
+
+const ratingLabels = ['Sangat Buruk','Buruk','Cukup','Baik','Sangat Baik'];
+function ratingSelect(current = null) {
+    const select = element('select');
+    select.setAttribute('aria-label', 'Nilai rating pribadi');
+    select.required = true;
+    const placeholder = element('option','Pilih rating 1–5');
+    placeholder.value = '';
+    placeholder.disabled = true;
+    select.append(placeholder);
+    ratingLabels.forEach((label, i) => {
+        const option = element('option', (i+1)+' — '+label);
+        option.value = String(i+1);
+        select.append(option);
+    });
+    select.value = current === null ? '' : String(current);
+    return select;
+}
+function ratingForm(media) {
+    const form = element('form',null,'personal-rating-form');
+    const label = element('label','Rating pribadi (1–5)');
+    const select = ratingSelect();
+    const submit = element('button','Beri rating','btn primary small');
+    submit.type = 'submit';
+    const feedback = element('p',null,'rating-feedback');
+    feedback.setAttribute('role','status');
+    label.append(select);
+    form.append(label,submit,feedback);
+    form.addEventListener('submit',async event => {
+        event.preventDefault();
+        if (submit.disabled || !select.value) return;
+        submit.disabled = true; select.disabled = true;
+        feedback.textContent = '';
+        try {
+            const data = await apiFetch('/ratings',{method:'POST',auth:true,body:{media_id:media.id,rating:Number(select.value)}});
+            feedback.classList.remove('error');
+            feedback.textContent = data.message;
+            form.append(link('Kelola di Rating Saya','/my-ratings','btn small'));
+            submit.textContent = 'Rating tersimpan';
+        } catch(error) {
+            feedback.classList.add('error');
+            feedback.textContent = error.errors?.media_id?.[0] || error.errors?.rating?.[0] || error.message;
+            submit.disabled = false; select.disabled = false;
+        }
+    });
+    return form;
+}
+async function loadMyRatings() {
+    const target = $('my-ratings-list');
+    target.replaceChildren(element('p','Memuat rating...','muted'));
+    try {
+        const result = await apiFetch('/ratings',{auth:true});
+        if (!result.data.length) {
+            target.replaceChildren(element('p','Belum ada rating pribadi.','muted'),link('Buka katalog','/#catalog','btn primary'));
+            return;
+        }
+        const wrap = element('div',null,'table-wrap');
+        const table = element('table');
+        const head = element('thead'), headRow = element('tr');
+        ['Media','Rating pribadi','Aksi'].forEach(title => headRow.append(element('th',title)));
+        head.append(headRow); table.append(head);
+        const list = element('tbody');
+        for (const item of result.data) {
+            const row = element('tr');
+            const title = element('td',item.media.title,'table-title');
+            title.append(element('div',item.media.type+' · '+item.media.genre,'muted'));
+            const value = element('td');
+            const select = ratingSelect(item.rating);
+            select.className = 'rating-edit-select';
+            value.append(select);
+            const action = element('td');
+            const actions = element('div',null,'rating-row-actions');
+            const feedback = element('p',null,'rating-feedback');
+            feedback.setAttribute('role','status');
+            let save, remove;
+            const setBusy = state => { save.disabled = state; remove.disabled = state; select.disabled = state; };
+            save = button('Simpan perubahan',async () => {
+                setBusy(true);
+                try {
+                    const updated = await apiFetch('/ratings/'+item.id,{method:'PATCH',auth:true,body:{rating:Number(select.value)}});
+                    feedback.classList.remove('error'); feedback.textContent = updated.message;
+                } catch(error) {
+                    feedback.classList.add('error'); feedback.textContent = error.errors?.rating?.[0] || error.message;
+                } finally { setBusy(false); }
+            },'btn primary small');
+            remove = button('Hapus',async () => {
+                if (!confirm('Hapus rating untuk '+item.media.title+'?')) return;
+                setBusy(true);
+                try {
+                    await apiFetch('/ratings/'+item.id,{method:'DELETE',auth:true});
+                    notice('Rating berhasil dihapus.');
+                    await loadMyRatings();
+                } catch(error) {
+                    feedback.classList.add('error'); feedback.textContent = error.message;
+                    setBusy(false);
+                }
+            },'btn danger small');
+            actions.append(save,remove); action.append(actions,feedback);
+            row.append(title,value,action); list.append(row);
+        }
+        table.append(list); wrap.append(table);
+        target.replaceChildren(wrap);
+    } catch(error) {
+        target.replaceChildren(element('p',error.message,'empty'),button('Coba lagi',loadMyRatings));
+    }
+}
+
 async function boot() {
     const queued = sessionStorage.getItem('flipplay_notice');
     if (queued) {
@@ -418,8 +528,18 @@ async function boot() {
         return;
     }
     if (page === 'catalog') {
-        initCatalog();
-        checkSession().catch(()=>{});
+        try { await checkSession(); } catch {}
+        if (!redirecting) initCatalog();
+        return;
+    }
+    if (page === 'ratings') {
+        if (!token()) return loginRedirect('Silakan login untuk melihat rating pribadi.');
+        try {
+            await checkSession();
+            await loadMyRatings();
+        } catch(error) {
+            if (!redirecting) $('my-ratings-list').textContent = error.message;
+        }
         return;
     }
     if (page === 'studio') {

@@ -1,6 +1,7 @@
 <?php
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MediaController;
+use App\Http\Controllers\RatingController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 Route::prefix('auth')->group(function () {
@@ -13,6 +14,7 @@ Route::prefix('auth')->group(function () {
 });
 Route::apiResource('media',MediaController::class)->only(['index','show'])->parameters(['media'=>'media']);
 Route::middleware('auth:api')->group(function () {
+ Route::apiResource('ratings', RatingController::class)->only(['index','store','update','destroy']);
  Route::middleware('role:creator')->group(function () {
   Route::prefix('creator')->name('creator.')->group(function () {
    Route::apiResource('media',MediaController::class)->parameters(['media'=>'media']);

@@ -81,3 +81,16 @@ Register selalu menghasilkan role user. Creator dapat dikelola melalui seeder se
 ## 6. Status verifikasi
 
 Frontend diperiksa dengan JavaScript syntax check dan 8 unit test Node.js menggunakan mock API/DOM (semuanya lulus). Jalankan ulang dengan `node --test tests/frontend/api-client.test.cjs` jika Node.js tersedia (opsional). Percobaan browser headless tidak bisa dilanjutkan karena binary Chromium tidak tersedia; tampilan visual dan alur browser belum diverifikasi. PHP/Composer dan MySQL juga tidak tersedia pada mesin penyusunan, sehingga pengujian integrasi Laravel/JWT/MySQL sungguhan perlu dilakukan di Laragon memakai langkah di atas.
+
+## 7. UAP — Media Rating Management
+
+FlipPlay kini mempunyai fitur rating pribadi terpisah dari metadata rating katalog. Pengguna terautentikasi dapat memilih media dan memberi rating bulat 1–5 (Sangat Buruk, Buruk, Cukup, Baik, Sangat Baik), melihat daftar **Rating Saya**, mengubah, dan menghapus rating sendiri. Duplikat user-media ditolak. Tidak ada rata-rata/statistik/peringkat baru.
+
+Jalankan `php artisan migrate` pada database yang sudah digunakan FlipPlay (jangan migrate:fresh). Buka katalog, login sebagai user, pilih nilai rating dan klik Beri rating. Buka menu Rating Saya untuk memperbarui atau menghapus rating. Route API menggunakan JWT:
+- GET /api/ratings: daftar rating milik user aktif.
+- POST /api/ratings: JSON media_id dan rating, HTTP 201.
+- PATCH /api/ratings/{id}: JSON rating, HTTP 200.
+- DELETE /api/ratings/{id}: HTTP 200.
+- HTTP 401 untuk tanpa autentikasi, 403 untuk rating milik orang lain, 422 untuk nilai/duplikat tidak valid.
+
+Panduan instalasi/update proyek, demo dan lokasi perubahan: [PANDUAN_UAP_RATING.md](PANDUAN_UAP_RATING.md). Import [Postman Collection UAP Rating](FlipPlay_UAP_Rating.postman_collection.json) dan jalankan request 01–21 berurutan. Pengujian integrasi di Laragon masih perlu dilakukan.

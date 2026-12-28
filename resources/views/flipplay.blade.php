@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="api-base" content="{{ config('flipplay.api_base_url') }}">
-    <title>FlipPlay — {{ ['catalog' => 'Katalog', 'login' => 'Masuk', 'register' => 'Daftar', 'studio' => 'Creator Studio'][$page] }}</title>
+    <title>FlipPlay — {{ ['catalog' => 'Katalog', 'login' => 'Masuk', 'register' => 'Daftar', 'studio' => 'Creator Studio', 'ratings' => 'Rating Saya'][$page] }}</title>
     <link rel="stylesheet" href="{{ asset('flipplay/style.css') }}">
     <script defer src="{{ asset('flipplay/app.js') }}"></script>
 </head>
@@ -14,6 +14,7 @@
             <a class="logo" href="/">Flip<span>Play</span><i></i></a>
             <nav aria-label="Navigasi utama">
                 <a href="/" @if($page === 'catalog') aria-current="page" @endif>Katalog</a>
+                <a id="ratings-link" href="/my-ratings" hidden @if($page === 'ratings') aria-current="page" @endif>Rating Saya</a>
                 <a id="studio-link" href="/creator-studio" hidden @if($page === 'studio') aria-current="page" @endif>Creator Studio</a>
             </nav>
             <div id="account" class="account"></div>
@@ -55,6 +56,14 @@
                 </form>
                 <p class="auth-switch">@if($page === 'login') Belum punya akun? <a href="/register">Daftar</a> @else Sudah punya akun? <a href="/login">Masuk</a> @endif</p>
             </div>
+        </section>
+        @elseif($page === 'ratings')
+        <section>
+            <div class="section-heading studio-heading">
+                <div><h1>Rating Saya</h1><p class="muted">Lihat, ubah, dan hapus rating pribadi untuk media favoritmu.</p></div>
+                <a class="btn primary" href="/#catalog">+ Beri rating di katalog</a>
+            </div>
+            <div id="my-ratings-list" class="panel" aria-live="polite">Memuat rating...</div>
         </section>
         @else
         <div id="studio-loading" class="loading" role="status">Memeriksa hak akses...</div>

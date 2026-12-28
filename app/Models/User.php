@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 
@@ -41,6 +42,11 @@ class User extends Authenticatable implements JWTSubject
      *
      * @return array<string, string>
      */
+    public function ratings(): HasMany
+    {
+        return $this->hasMany(Rating::class);
+    }
+
     public function media(): BelongsToMany
     {
         return $this->belongsToMany(Media::class, 'media_user')->withTimestamps();

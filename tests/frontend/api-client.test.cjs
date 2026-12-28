@@ -80,3 +80,16 @@ test('cover rejects executable URL but accepts server image',()=>{
     assert.equal(f.evaluate("safeCover('javascript:alert(1)')"),null);
     assert.equal(f.evaluate("safeCover('/storage/thumbnails/test.png')"),'http://127.0.0.1:8000/storage/thumbnails/test.png');
 });
+test('rating POST sends integer rating and media id, not a caller-supplied user id',async()=>{
+    const f=fixture({token:'rating-user'},{status:201,data:{message:'Rating berhasil diberikan.'}});
+    await f.evaluate("apiFetch('/ratings',{method:'POST',auth:true,body:{media_id:1,rating:5}})");
+    assert.equal(f.calls[0].url,'/api/ratings');
+    assert.equal(f.calls[0].options.headers.Authorization,'Bearer rating-user');
+    assert.deepEqual(JSON.parse(f.calls[0].options.body),{media_id:1,rating:5});
+});
+test('guest Rating Saya is redirected to login',async()=>{
+    const f=fixture({},undefined,'ratings');
+    await f.evaluate('boot()');
+    assert.deepEqual(f.redirects,['/login']);
+    assert.equal(f.calls.length,0);
+});
